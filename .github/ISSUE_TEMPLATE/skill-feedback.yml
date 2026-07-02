@@ -1,0 +1,48 @@
+name: Skill feedback
+description: A skill misfired, over-triggered, or produced a poor result
+title: "[skill-feedback] <skill>: <one-line summary>"
+labels: ["skill-feedback"]
+body:
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Skill
+      options:
+        - sharpen-prompt
+        - goal-driven-execution
+        - tiered-agent-orchestration
+        - orchestrated-dev-workflow
+        - other / new skill request
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem?
+      options:
+        - Fired when it shouldn't have (over-trigger)
+        - Didn't fire / wasn't followed when it should have
+        - Followed the skill but the result was poor
+        - Instructions unclear or contradictory
+        - Too much ceremony / too slow for the task
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you asked for, what the agent did, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: transcript
+    attributes:
+      label: Transcript excerpt (optional)
+      description: Paste the relevant part of the session. Remove anything confidential.
+      render: text
+  - type: input
+    id: runtime
+    attributes:
+      label: Agent runtime and model
+      placeholder: e.g. Claude Code 2.1.x / Opus

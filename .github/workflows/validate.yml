@@ -1,0 +1,48 @@
+name: Validate skills
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install validator
+        run: pip install skills-ref
+
+      - name: Validate every skill against the Agent Skills spec
+        run: |
+          status=0
+          for dir in skills/*/; do
+            echo "::group::${dir}"
+            agentskills validate "${dir}" || status=1
+            echo "::endgroup::"
+          done
+          exit "${status}"
+
+      - name: Check directory name matches frontmatter name
+        run: |
+          status=0
+          for dir in skills/*/; do
+            expected="$(basename "${dir}")"
+            actual="$(awk -F': *' '/^name:/{print $2; exit}' "${dir}SKILL.md")"
+            if [ "${expected}" != "${actual}" ]; then
+              echo "::error file=${dir}SKILL.md::directory '${expected}' != frontmatter name '${actual}'"
+              status=1
+            fi
+          done
+          exit "${status}"
+
+      - name: Check plugin/marketplace JSON syntax
+        run: |
+          for f in .claude-plugin/plugin.json .claude-plugin/marketplace.json; do
+            jq empty "${f}" || exit 1
+          done

@@ -1,0 +1,12 @@
+{
+  "name": "ai-agent-skills",
+  "displayName": "AI Agent Skills",
+  "description": "Disciplined agent workflows: prompt sharpening, structured consultation (kabeuchi), goal-driven execution, cost-tiered orchestration, and role-based dev orchestration.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Hajime Sano"
+  },
+  "repository": "https://github.com/hjmsano/ai-agent-skills",
+  "license": "MIT",
+  "keywords": ["skills", "workflow", "orchestration", "prompting"]
+}

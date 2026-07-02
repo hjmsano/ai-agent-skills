@@ -1,0 +1,14 @@
+{
+  "name": "ai-agent-skills",
+  "owner": {
+    "name": "Hajime Sano"
+  },
+  "description": "Marketplace for the ai-agent-skills workflow collection.",
+  "plugins": [
+    {
+      "name": "ai-agent-skills",
+      "source": "./",
+      "description": "Disciplined agent workflows: prompt sharpening, structured consultation (kabeuchi), goal-driven execution, cost-tiered orchestration, and role-based dev orchestration."
+    }
+  ]
+}
