@@ -1,0 +1,5 @@
+{
+  "name": "ai-agent-skills",
+  "image": "mcr.microsoft.com/devcontainers/python:3.14-bookworm",
+  "postCreateCommand": "pip install --require-hashes -r .github/validator/requirements.txt"
+}

@@ -83,6 +83,8 @@ Agents load skills progressively:
 ├── templates/skill-template/ # Copy this to start a new skill
 ├── .claude-plugin/           # Plugin + marketplace manifests (Claude Code)
 ├── .github/workflows/        # CI: spec validation on every PR
+├── .github/validator/        # Pinned version of the validator
+├── .devcontainer/            # Dev Container with the validator installed
 ├── CONTRIBUTING.md           # Authoring rules and checklist
 └── LICENSE                   # MIT
 ```
@@ -98,9 +100,15 @@ Agents load skills progressively:
 agentskills validate skills/<your-skill-name>
 ```
 
-(`agentskills` is the reference validator CLI, installed with
-`pip install skills-ref` from
-[agentskills/agentskills](https://github.com/agentskills/agentskills/tree/main/skills-ref).)
+`agentskills` is the reference validator CLI from
+[agentskills/agentskills](https://github.com/agentskills/agentskills/tree/main/skills-ref).
+Install the same version as CI (Python 3.11 or later):
+
+```bash
+pip install --require-hashes -r .github/validator/requirements.txt
+```
+
+Or open the repository in the Dev Container (`.devcontainer/`), which installs it for you.
 
 CI runs the same validation on every pull request.
 

@@ -2,6 +2,21 @@
 
 All skills must conform to the [Agent Skills specification](https://agentskills.io/specification).
 
+## Setup
+
+The only tool you need is the `agentskills` validator. Open the repository in VS Code
+or GitHub Codespaces and choose **Reopen in Container**, or install it yourself with
+Python 3.11 or later:
+
+```bash
+pip install --require-hashes -r .github/validator/requirements.txt
+```
+
+The validator and its dependencies are pinned with hashes, and GitHub Actions use full
+commit SHAs. Dependabot proposes updates, and they merge automatically when all checks
+pass. To change the validator version yourself, edit `requirements.in` and run
+`pip-compile --generate-hashes --strip-extras requirements.in` in `.github/validator/`.
+
 ## Frontmatter rules
 
 | Field           | Required | Constraints                                                                 |
@@ -29,5 +44,5 @@ All skills must conform to the [Agent Skills specification](https://agentskills.
 - [ ] Directory name matches `name` in frontmatter
 - [ ] `description` covers both *what* and *when*
 - [ ] `SKILL.md` body is concise; heavy material moved to `references/`
-- [ ] `agentskills validate skills/<name>` passes (CLI from `pip install skills-ref`)
+- [ ] `agentskills validate skills/<name>` passes (see [Setup](#setup))
 - [ ] No secrets, credentials, or machine-specific paths
