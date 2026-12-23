@@ -83,6 +83,8 @@ skill-name/
 ├── templates/skill-template/ # 新しいスキルの雛形（これをコピーして開始）
 ├── .claude-plugin/           # プラグイン + マーケットプレイスのマニフェスト（Claude Code）
 ├── .github/workflows/        # CI: すべての PR で仕様バリデーションを実行
+├── .github/validator/        # バージョンを固定したバリデータ
+├── .devcontainer/            # バリデータ導入済みの Dev Container
 ├── CONTRIBUTING.md           # 執筆ルールとチェックリスト
 └── LICENSE                   # MIT
 ```
@@ -98,9 +100,15 @@ skill-name/
 agentskills validate skills/<your-skill-name>
 ```
 
-（`agentskills` はリファレンスバリデータ CLI で、
-[agentskills/agentskills](https://github.com/agentskills/agentskills/tree/main/skills-ref) の
-`pip install skills-ref` でインストールできます。）
+`agentskills` は
+[agentskills/agentskills](https://github.com/agentskills/agentskills/tree/main/skills-ref)
+のリファレンスバリデータ CLI です。CI と同じバージョンをインストールするには次を実行します（Python 3.11 以降）。
+
+```bash
+pip install --require-hashes -r .github/validator/requirements.txt
+```
+
+Dev Container（`.devcontainer/`）でリポジトリを開くと、自動でインストールされます。
 
 CI はすべてのプルリクエストで同じバリデーションを実行します。
 
